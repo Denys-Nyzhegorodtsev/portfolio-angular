@@ -1,0 +1,50 @@
+@let c = content();
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <app-logo [locale]="locale()" />
+      <p>{{ c.footer.tagline }}</p>
+    </div>
+
+    <nav appFooterColumn [heading]="c.footer.contacts" [attr.aria-label]="c.footer.contacts">
+      <ul class="socials">
+        <li>
+          <a
+            appSocialLink
+            icon="email"
+            [label]="email"
+            [href]="'mailto:' + email"
+            [attr.title]="email"
+          ></a>
+        </li>
+        @for (link of links; track link.label) {
+          <li>
+            <a
+              appSocialLink
+              [icon]="link.icon"
+              [label]="link.handle"
+              [href]="link.href"
+              [attr.title]="link.label"
+              target="_blank"
+              rel="noopener"
+            ></a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <div appFooterColumn [heading]="c.footer.framework">
+      <app-framework-switcher
+        [label]="c.ui.framework"
+        [soonLabel]="c.ui.soon"
+        [hereLabel]="c.ui.here"
+      />
+    </div>
+  </div>
+
+  <div class="bottom">
+    <span>© {{ year }} {{ c.footer.rights }} · {{ c.footer.built }}</span>
+    <span>{{ c.ui.pressI }}</span>
+  </div>
+</div>
