@@ -37,6 +37,12 @@ module.exports = defineConfig([
   {
     files: ['**/*.html'],
     extends: [angular.configs.templateRecommended, angular.configs.templateAccessibility],
-    rules: {},
+    rules: {
+      // some components draw their content from these inputs
+      '@angular-eslint/template/elements-content': [
+        'error',
+        { allowList: ['label', 'file', 'email', 'aria-label', 'innerHTML'] },
+      ],
+    },
   },
 ]);
