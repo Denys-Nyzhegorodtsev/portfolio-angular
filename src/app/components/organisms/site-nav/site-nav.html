@@ -1,0 +1,29 @@
+@let ui = content().ui;
+
+<div class="wrap">
+  <app-logo [locale]="locale()" />
+  <ul class="links">
+    @for (id of sections; track id) {
+      <li>
+        <a
+          appNavLink
+          [routerLink]="[]"
+          [fragment]="id"
+          queryParamsHandling="preserve"
+          [label]="content().nav[id]"
+        ></a>
+      </li>
+    }
+  </ul>
+  <app-framework-switcher
+    class="switch"
+    [label]="ui.framework"
+    [soonLabel]="ui.soon"
+    [hereLabel]="ui.here"
+  />
+  <div class="tools">
+    <app-inspect-toggle [label]="ui.inspect" [hint]="ui.inspectTitle" />
+    <app-lang-switcher [locale]="locale()" [label]="ui.language" />
+    <app-theme-switcher [label]="ui.theme" />
+  </div>
+</div>
