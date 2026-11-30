@@ -1,12 +1,32 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+// Libraries
+import { Component, inject } from '@angular/core';
+import { NavigationEnd, NavigationStart, Router, RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.scss',
-  templateUrl: './app.html',
+  imports: [RouterOutlet],
+  template: `<router-outlet />`,
 })
 export class App {
-  protected readonly title = signal('portfolio-angular');
+  constructor() {
+    this.startNewPagesFromTheTop(inject(Router));
+  }
+
+  /**
+   * A click that opens the other language starts from the top, like any new
+   * page. Back, forward and reload keep the browser's own scroll position.
+   */
+  private startNewPagesFromTheTop(router: Router) {
+    const pathOf = (url: string) => url.split(/[?#]/)[0];
+    let path: string | null = null;
+    let byClick = false;
+
+    router.events.subscribe((e) => {
+      if (e instanceof NavigationStart) byClick = e.navigationTrigger === 'imperative';
+      if (!(e instanceof NavigationEnd)) return;
+      const next = pathOf(e.urlAfterRedirects);
+      if (path !== null && path !== next && byClick) scrollTo({ top: 0, behavior: 'instant' });
+      path = next;
+    });
+  }
 }

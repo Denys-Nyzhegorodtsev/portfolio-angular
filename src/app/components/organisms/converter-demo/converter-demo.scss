@@ -1,0 +1,107 @@
+// spinning gradient border, drawn by an animated custom property
+@property --ang {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:host {
+  display: block;
+  position: relative;
+  border-radius: 18px;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--ang, 0deg),
+    var(--accent),
+    var(--accent-2),
+    var(--accent-3),
+    var(--accent)
+  );
+  animation: spin 6s linear infinite;
+}
+
+.inner {
+  background: var(--surface);
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+// Fixed height, so switching tabs or "typing" code never moves the page.
+// Longer snippets scroll inside the code area.
+.body {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  height: 440px;
+}
+
+// checkerboard behind the icon, like a design tool
+.preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--line);
+  padding: 1rem;
+  background:
+    linear-gradient(
+        45deg,
+        var(--surface-2) 25%,
+        transparent 25%,
+        transparent 75%,
+        var(--surface-2) 75%
+      )
+      0 0 / 16px 16px,
+    linear-gradient(
+        45deg,
+        var(--surface-2) 25%,
+        transparent 25%,
+        transparent 75%,
+        var(--surface-2) 75%
+      )
+      8px 8px / 16px 16px;
+
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.code-col {
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 0.5rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.code {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  font: 400 0.8rem / 1.65 var(--font-mono);
+  overflow: auto;
+  white-space: pre;
+  tab-size: 2;
+  min-height: 0;
+}
+
+@media (max-width: 520px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 200px minmax(0, 1fr);
+    height: 600px;
+  }
+  .preview {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@keyframes spin {
+  to {
+    --ang: 360deg;
+  }
+}

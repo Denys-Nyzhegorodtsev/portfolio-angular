@@ -1,5 +1,8 @@
+// Libraries
 import { mergeApplicationConfig, ApplicationConfig } from '@angular/core';
 import { provideServerRendering, withRoutes } from '@angular/ssr';
+
+// Config
 import { appConfig } from './app.config';
 import { serverRoutes } from './app.routes.server';
 

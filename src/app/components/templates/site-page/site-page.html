@@ -1,0 +1,15 @@
+@let c = content();
+
+<app-cursor-glow />
+<header appSiteNav [locale]="locale()" [content]="c"></header>
+<main id="top">
+  <section appHeroSection [content]="c.hero"></section>
+  <app-tech-marquee [items]="c.tech" [label]="'Technologies'" />
+  <section appSvgForceSection [content]="c.svgforce"></section>
+  <section appWorkSection [content]="c.work"></section>
+  <section appRealtimeSection [content]="c.realtime"></section>
+  <section appSkillsSection [content]="c.skills"></section>
+  <section appContactSection [content]="c.contact" [ui]="c.ui"></section>
+</main>
+<footer appSiteFooter [locale]="locale()" [content]="c"></footer>
+<app-inspect-panel [ui]="c.ui" />

@@ -1,0 +1,40 @@
+<svg:defs>
+  @switch (paint().type) {
+    @case ('radial') {
+      <svg:radialGradient [attr.id]="id" cx="50%" cy="45%" r="60%">
+        <ng-container [ngTemplateOutlet]="gradientStops" />
+      </svg:radialGradient>
+    }
+    @case ('linear') {
+      <svg:linearGradient
+        [attr.id]="id"
+        x1="0"
+        y1="0"
+        [attr.x2]="paint().x2"
+        [attr.y2]="paint().y2"
+      >
+        <ng-container [ngTemplateOutlet]="gradientStops" />
+      </svg:linearGradient>
+    }
+  }
+</svg:defs>
+<svg:path
+  d="M50,88 C20,66 6,48 6,31 C6,18 16,8 29,8 C38,8 45,13 50,20 C55,13 62,8 71,8 C84,8 94,18 94,31 C94,48 80,66 50,88 Z"
+  [attr.fill]="fill()"
+/>
+
+<ng-template #gradientStops>
+  @for (stop of stops(); track stop.offset) {
+    <svg:stop [attr.offset]="stop.offset" [attr.stop-color]="stop.color">
+      @if (icon().animate) {
+        <!-- swaps the stop between the two colours -->
+        <svg:animate
+          attributeName="stop-color"
+          [attr.values]="stop.cycle"
+          [attr.dur]="duration()"
+          repeatCount="indefinite"
+        />
+      }
+    </svg:stop>
+  }
+</ng-template>

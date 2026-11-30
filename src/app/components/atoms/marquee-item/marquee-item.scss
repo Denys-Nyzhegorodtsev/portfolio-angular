@@ -1,0 +1,12 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.6rem;
+  white-space: nowrap;
+
+  &::after {
+    content: '◆';
+    color: var(--accent);
+    font-size: 0.6rem;
+  }
+}

@@ -1,0 +1,20 @@
+<div class="wrap">
+  <app-section-head
+    class="reveal"
+    [eyebrow]="content().eyebrow"
+    [heading]="content().title"
+    [text]="content().text"
+  />
+
+  <div class="grid" data-inspect="work">
+    @for (project of content().projects; track project.name) {
+      <article appProjectCard [project]="project"></article>
+    }
+  </div>
+
+  <div class="earlier reveal">
+    @for (job of content().earlier; track job.name) {
+      <app-earlier-job [when]="job.when" [name]="job.name" [text]="job.text" />
+    }
+  </div>
+</div>

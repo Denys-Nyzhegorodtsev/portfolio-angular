@@ -1,8 +1,11 @@
-import { RenderMode, ServerRoute } from '@angular/ssr';
+// Libraries
+import { RenderMode } from '@angular/ssr';
+
+// Types
+import type { ServerRoute } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
-  {
-    path: '**',
-    renderMode: RenderMode.Prerender,
-  },
+  { path: '', renderMode: RenderMode.Prerender },
+  { path: 'ua', renderMode: RenderMode.Prerender },
+  { path: '**', renderMode: RenderMode.Server, status: 404 },
 ];

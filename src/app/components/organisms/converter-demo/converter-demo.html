@@ -1,0 +1,27 @@
+<div class="inner">
+  <app-window-bar [heading]="'svgforce.dev / generator'" />
+  <div class="body">
+    <div class="preview">
+      <svg appIconPreview [icon]="step().props" [label]="previewLabel()"></svg>
+      <app-step-nav
+        [caption]="tab() === 'svg' ? 'source' : step().label"
+        [first]="tab() === 'svg'"
+        (prev)="story.go(-1)"
+        (next)="story.go(1)"
+      />
+    </div>
+    <div class="code-col">
+      <div class="tabs" role="tablist">
+        @for (file of files; track file.id) {
+          <button
+            appCodeTab
+            [label]="file.file"
+            [selected]="file.id === tab()"
+            (click)="story.pickTab(file.id)"
+          ></button>
+        }
+      </div>
+      <pre #pre class="code"><code [innerHTML]="html()"></code></pre>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+:host {
+  display: block;
+}
+
+// Keep the page above the cursor glow. The header is not listed here:
+// SiteNav makes it sticky, and position: relative would override that.
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,26 @@
+:host {
+  position: fixed;
+  left: 50%;
+  top: calc(76px + env(safe-area-inset-top, 0px));
+  transform: translate(-50%, -10px);
+  z-index: 85;
+  padding: 0.5rem 0.9rem;
+  border-radius: 99px;
+  background: var(--fg);
+  color: var(--bg);
+  font: 500 0.78rem var(--font-mono);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &.on {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}

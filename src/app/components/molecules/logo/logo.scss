@@ -1,0 +1,15 @@
+:host {
+  display: contents;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font: 600 1rem var(--font-display);
+  text-decoration: none;
+}
+
+.tld {
+  color: var(--faint);
+}

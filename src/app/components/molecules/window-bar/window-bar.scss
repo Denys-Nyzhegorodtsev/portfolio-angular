@@ -1,0 +1,14 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.title {
+  margin-left: 0.6rem;
+  font: 400 0.78rem var(--font-mono);
+  color: var(--muted);
+}

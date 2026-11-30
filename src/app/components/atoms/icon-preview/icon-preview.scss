@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  transition:
+    width 0.5s var(--ease-out),
+    height 0.5s var(--ease-out),
+    opacity 0.4s;
+  filter: drop-shadow(0 10px 24px color-mix(in oklab, var(--accent-2) 35%, transparent));
+
+  path,
+  stop {
+    transition:
+      fill 0.4s,
+      stop-color 0.4s;
+  }
+}

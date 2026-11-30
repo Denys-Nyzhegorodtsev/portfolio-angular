@@ -1,0 +1,44 @@
+<app-block-outline [box]="box()" [label]="outlineLabel()" [visible]="inspect.on()" />
+<app-hint-toast [text]="ui().inspectHint" [visible]="inspect.on() && !hintOver()" />
+
+<!-- the "IDE" with the real source of the block -->
+<div
+  #ide
+  class="ide"
+  [class.on]="inspect.on() && block()"
+  [class.min]="size() === 'min'"
+  [class.max]="size() === 'max'"
+  role="dialog"
+  [attr.aria-label]="block() ? block()!.name + ' source' : null"
+  data-inspect="inspect"
+>
+  @if (block(); as block) {
+    <div class="title" (dblclick)="toggleSize('max')">
+      <app-window-controls
+        [closeLabel]="ui().close"
+        [minLabel]="ui().minimize"
+        [maxLabel]="ui().maximize"
+        (closed)="inspect.toggle(false)"
+        (minimized)="toggleSize('min')"
+        (maximized)="toggleSize('max')"
+      />
+      <span class="path">{{ file() }}</span>
+      <span class="pin">{{ inspect.pinned() ? ui().pinned : ui().clickToPin }}</span>
+    </div>
+    <div class="tabs" role="tablist">
+      @for (f of block.files; track f) {
+        <button
+          appFileTab
+          [file]="fileName(f)"
+          [selected]="$index === tab()"
+          (click)="tab.set($index)"
+        ></button>
+      }
+    </div>
+    <app-code-view class="code" [html]="html()" [lines]="lineCount()" [file]="file()" />
+    <div class="foot">
+      <span>&lt;{{ block.name }} /&gt;</span>
+      <span>{{ framework }} · {{ lineCount() }} {{ ui().lines }} · {{ langLabel() }}</span>
+    </div>
+  }
+</div>

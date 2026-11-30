@@ -1,0 +1,58 @@
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  background: color-mix(in oklab, var(--bg) 72%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
+
+  .wrap {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 64px;
+  }
+}
+
+.links {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.tools {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+@media (max-width: 1060px) {
+  .links {
+    display: none;
+  }
+  .switch {
+    margin-left: auto;
+  }
+}
+
+// on phones the switcher gets its own row under the bar
+@media (max-width: 600px) {
+  :host .wrap {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 0.6rem;
+    row-gap: 0.6rem;
+  }
+  .tools {
+    margin-left: auto;
+  }
+  .switch {
+    order: 3;
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+}

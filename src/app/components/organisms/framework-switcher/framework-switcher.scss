@@ -1,0 +1,9 @@
+:host {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  font: 500 0.78rem var(--font-mono);
+}

@@ -1,0 +1,7 @@
+:host {
+  font: 500 0.72rem var(--font-mono);
+  color: var(--accent-3);
+  background: color-mix(in oklab, var(--accent-3) 12%, transparent);
+  padding: 0.15rem 0.4rem;
+  border-radius: 5px;
+}

@@ -1,0 +1,18 @@
+:host {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 0.6rem;
+  font-size: 0.95rem;
+
+  // A plain check mark, not an empty box: the list reads as done features,
+  // not as checkboxes waiting to be ticked.
+  &::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    margin-top: 0.25rem;
+    background: var(--accent-3);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+  }
+}

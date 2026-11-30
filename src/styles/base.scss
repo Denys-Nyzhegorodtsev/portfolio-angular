@@ -1,0 +1,167 @@
+// Global base styles. Component styles live next to each component.
+// Everything is in a layer, so any component style wins over it regardless of
+// the order the stylesheets load in.
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 var(--step-0) / 1.6 var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .wrap {
+    max-width: var(--maxw);
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  section {
+    padding-block: clamp(4rem, 10vw, 7.5rem);
+
+    // follows another section closely
+    &.flush {
+      padding-top: 0;
+    }
+  }
+
+  .caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    background: var(--accent);
+    vertical-align: -0.18em;
+    margin-left: 2px;
+    animation: blink 1s steps(2) infinite;
+  }
+
+  // Reveal on scroll, where the browser supports scroll-driven animations.
+  // Content is visible at rest everywhere else.
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal both linear;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0.001;
+      transform: translateY(40px) scale(0.98);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  // Syntax tokens (Prism class names)
+  .token.comment,
+  .token.prolog {
+    color: var(--tok-com);
+    font-style: italic;
+  }
+  .token.keyword,
+  .token.module,
+  .token.control-flow,
+  .token.important,
+  .token.atrule {
+    color: var(--tok-kw);
+  }
+  .token.function,
+  .token.method {
+    color: var(--tok-fn);
+  }
+  .token.string,
+  .token.template-string,
+  .token.attr-value,
+  .token.url {
+    color: var(--tok-str);
+  }
+  .token.tag,
+  .token.selector,
+  .token.class-name {
+    color: var(--tok-tag);
+  }
+  .token.attr-name,
+  .token.property,
+  .token.variable,
+  .token.builtin {
+    color: var(--tok-attr);
+  }
+  .token.number,
+  .token.boolean,
+  .token.constant {
+    color: var(--tok-num);
+  }
+  .token.punctuation,
+  .token.operator {
+    color: var(--tok-punc);
+  }
+  .token.tag .token.punctuation {
+    color: var(--tok-punc);
+  }
+  .token.tag .token.class-name {
+    color: var(--tok-fn);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  // Inspect mode: blocks that can be inspected get a crosshair
+  body.inspecting [data-inspect] {
+    cursor: crosshair;
+  }
+}

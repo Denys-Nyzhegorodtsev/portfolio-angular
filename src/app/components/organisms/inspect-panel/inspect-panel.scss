@@ -1,0 +1,101 @@
+:host {
+  display: block;
+}
+
+.ide {
+  position: fixed;
+  z-index: 90;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: min(600px, calc(100vw - 32px));
+  max-height: min(62vh, 580px);
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  box-shadow:
+    0 30px 80px -20px rgba(0, 0, 0, 0.55),
+    0 0 0 1px color-mix(in oklab, var(--accent) 20%, transparent);
+  transform: translateY(20px) scale(0.97);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.3s var(--ease-out),
+    opacity 0.25s,
+    width 0.3s var(--ease-out),
+    max-height 0.3s var(--ease-out);
+  overflow: hidden;
+
+  &.on {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  // minimised: only the title bar stays
+  &.min {
+    grid-template-rows: auto;
+    width: min(420px, calc(100vw - 32px));
+
+    .tabs,
+    .code,
+    .foot,
+    .pin {
+      display: none;
+    }
+  }
+
+  // zoomed: fills the screen with a 16px margin
+  &.max {
+    width: calc(100vw - 32px);
+    height: calc(100vh - 32px - env(safe-area-inset-bottom, 0px));
+    max-height: none;
+    font-size: 1.05em;
+  }
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font: 500 0.74rem var(--font-mono);
+  color: var(--muted);
+}
+
+.path {
+  margin-left: 0.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pin {
+  margin-left: auto;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.tabs {
+  display: flex;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.foot {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 0.35rem 0.8rem;
+  background: var(--accent-2);
+  color: #fff;
+  font: 500 0.7rem var(--font-mono);
+
+  span:last-child {
+    opacity: 0.85;
+  }
+}

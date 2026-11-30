@@ -1,0 +1,24 @@
+:host {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 8px;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--fg);
+    border-color: var(--accent);
+  }
+}
+
+:host(.sm) {
+  font: 500 0.72rem var(--font-mono);
+  padding: 0.3rem 0.55rem;
+}
+
+:host(.md) {
+  font: 500 0.78rem var(--font-mono);
+  padding: 0.4rem 0.7rem;
+}

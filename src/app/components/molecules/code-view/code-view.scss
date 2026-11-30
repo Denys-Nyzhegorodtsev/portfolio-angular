@@ -1,0 +1,27 @@
+:host {
+  overflow: auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  font: 400 0.78rem / 1.7 var(--font-mono);
+}
+
+.code {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  white-space: pre;
+  tab-size: 2;
+  color: var(--fg);
+  font: inherit;
+}
+
+.ln {
+  padding: 0.8rem 0.6rem 0.8rem 0.9rem;
+  text-align: right;
+  color: var(--faint);
+  user-select: none;
+  white-space: pre;
+  border-right: 1px solid var(--line);
+  position: sticky;
+  left: 0;
+  background: var(--bg-2);
+}

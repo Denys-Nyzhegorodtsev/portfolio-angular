@@ -1,0 +1,28 @@
+:host {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+}
+
+// WindowControls sets --glyph to 1 while it is hovered
+:host svg {
+  width: 8px;
+  height: 8px;
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.6);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: var(--glyph, 0);
+  transition: opacity 0.15s;
+}
+
+:host:focus-visible svg {
+  opacity: 1;
+}

@@ -1,0 +1,9 @@
+:host {
+  display: flex;
+  gap: 0.45rem;
+
+  // glyphs appear on hover, as in macOS
+  &:hover {
+    --glyph: 1;
+  }
+}

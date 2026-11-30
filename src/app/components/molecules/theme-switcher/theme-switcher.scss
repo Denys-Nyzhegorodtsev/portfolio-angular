@@ -1,0 +1,11 @@
+:host {
+  display: contents;
+}
+
+.moon,
+:host-context(html.light) .sun {
+  display: none;
+}
+:host-context(html.light) .moon {
+  display: block;
+}

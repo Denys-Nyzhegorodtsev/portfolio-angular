@@ -1,0 +1,33 @@
+// the three marks have different proportions; the sizes make them look equally big
+:host(.nuxt) {
+  flex: none;
+  width: 18px;
+  height: 12px;
+  fill: #00dc82;
+}
+
+:host(.next) {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+:host(.angular) {
+  flex: none;
+  width: 14px;
+  height: 15px;
+}
+
+// Angular's own gradient
+.stop1 {
+  stop-color: #f0060b;
+}
+
+.stop2 {
+  stop-color: #cc26d5;
+}
+
+.stop3 {
+  stop-color: #7702ff;
+}
