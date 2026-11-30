@@ -1,0 +1,87 @@
+.contact {
+  position: relative;
+  border-radius: 24px;
+  padding: clamp(1.25rem, 6vw, 4rem);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(
+      800px 300px at 15% 0%,
+      color-mix(in oklab, var(--accent-2) 20%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      600px 300px at 100% 100%,
+      color-mix(in oklab, var(--accent) 16%, transparent),
+      transparent 70%
+    ),
+    var(--surface);
+  overflow: hidden;
+
+  h2 {
+    margin-top: 1rem;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    max-width: 16ch;
+  }
+
+  > p {
+    color: var(--muted);
+    max-width: 52ch;
+    margin: 1.2rem 0 0;
+  }
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 2.2rem;
+}
+
+.copy {
+  margin-left: auto;
+}
+
+// one download per CV
+.cv-files {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.cv-file {
+  overflow-wrap: anywhere;
+}
+
+// two columns only when a card is wide enough for the whole e-mail
+@media (max-width: 940px) {
+  .links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  // the e-mail needs the card's full width, so "copy" moves up to the label's row
+  .copy {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+  }
+
+  // the CV buttons go on their own row, so "Download CV" keeps one line
+  .cv-files {
+    flex-basis: 100%;
+    margin-left: 0;
+    justify-content: stretch;
+  }
+
+  .cv-file {
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+}

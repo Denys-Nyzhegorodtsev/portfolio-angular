@@ -1,0 +1,44 @@
+<div class="wrap">
+  <div class="contact reveal" data-inspect="contact">
+    <app-section-eyebrow [text]="content().eyebrow" />
+    <h2>{{ content().title }}</h2>
+    <p>{{ content().text }}</p>
+
+    <div class="links">
+      <div appContactCard icon="email" [label]="'Email'">
+        <a appEmailLink [email]="email"></a>
+        <app-copy-button
+          action
+          class="copy"
+          [text]="email"
+          [label]="ui().copy"
+          [copiedLabel]="ui().copied"
+          [fallbackHref]="'mailto:' + email"
+        />
+      </div>
+
+      @for (link of links; track link.label) {
+        <a
+          appContactCard
+          [icon]="link.icon"
+          [label]="link.label"
+          [href]="link.href"
+          target="_blank"
+          rel="noopener"
+          >{{ link.handle }}</a
+        >
+      }
+
+      <div appContactCard icon="fileDownload" [label]="content().cv" [wide]="true">
+        PDF
+        <div action class="cv-files">
+          @for (file of cvFiles; track file.href) {
+            <a appMiniButton class="cv-file" size="md" [href]="file.href" [download]="file.download"
+              >↓ {{ file.label }}</a
+            >
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
