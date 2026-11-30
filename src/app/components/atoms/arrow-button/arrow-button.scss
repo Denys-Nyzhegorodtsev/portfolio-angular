@@ -1,0 +1,18 @@
+:host {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 1rem var(--font-mono);
+  line-height: 1;
+  padding: 0.1rem 0.2rem;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    color: var(--fg);
+  }
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}

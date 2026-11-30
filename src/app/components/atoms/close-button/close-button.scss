@@ -1,0 +1,11 @@
+:host {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.5);
+}

@@ -1,0 +1,45 @@
+:host {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.3rem;
+  border-radius: 12px;
+  font: 600 0.98rem var(--font-body);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 0.2s;
+  overflow: hidden;
+
+  &:hover {
+    border-color: var(--accent-2);
+  }
+}
+
+:host(.primary) {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+
+  // light sweep on hover
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      color-mix(in oklab, var(--accent) 55%, transparent) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.8s;
+  }
+
+  &:hover::after {
+    transform: translateX(120%);
+  }
+}
