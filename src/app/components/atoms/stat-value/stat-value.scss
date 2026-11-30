@@ -1,0 +1,10 @@
+:host {
+  font: 800 var(--step-3) / 1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+.suffix {
+  font-style: normal;
+  color: var(--accent);
+}
