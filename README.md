@@ -1,59 +1,53 @@
-# PortfolioAngular
+# denys.dev: Angular build
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
-
-## Development server
-
-To start a local development server, run:
+Personal portfolio of Denys Nyzhehorodtsev. Angular 22 (standalone components,
+signals, zoneless, SSR), TypeScript, SCSS. Both pages are prerendered.
 
 ```bash
-ng serve
+npm install        # Node 22, see .nvmrc
+npm start          # http://localhost:4200
+npm run build      # production build with prerendering
+npm run lint
+npm test           # add -- --watch=false to run once
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## What's where
 
-## Code scaffolding
+| Path | What |
+| --- | --- |
+| `src/app/app.routes.ts` | Routes `/` (English) and `/ua` (Ukrainian) |
+| `src/app/content/en.ts`, `ua.ts` | All page copy |
+| `src/app/components/atoms/` | Smallest parts, driven by inputs: `ColorDot`, `AppIcon`, `TechChip`… |
+| `src/app/components/molecules/` | Small groups of atoms: `FrameworkOption`, `StatCard`, `ContactCard`… |
+| `src/app/components/organisms/` | Page sections and big blocks: `SiteNav`, `HeroSection`, `ConverterDemo`… |
+| `src/app/components/templates/` | `SitePage` (the whole page) and `NotFoundPage` |
+| `src/app/services/` | Inspect state, theme, SEO, syntax highlighting, the converter story |
+| `src/app/lib/` | Small functions: count-up, typing effect, tilt, icons |
+| `src/app/inspect/registry.ts` | Which source files each `data-inspect` block shows |
+| `src/app/config/frameworks.ts` | Next / Nuxt / Angular switcher: labels, colours and addresses |
+| `src/styles/` | Fonts, tokens (dark by default, `html.light` for light), base styles |
+| `src/tests/` | Atomic layers, code style, Inspect registry, both pages |
+| `src/server.ts` | Netlify edge handler for SSR |
+| `public/og/` | Link preview cards (EN, UA) |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Conventions
 
-```bash
-ng generate component component-name
-```
+- A component lives in `components/<level>/<name>/` with `<name>.ts`, `<name>.scss`,
+  `<name>.html` (larger templates) and `<name>.types.ts` (its types). It may use
+  components of its own level or below, never above.
+- Where the HTML element matters, the component is an attribute on it
+  (`<tr appTickerRow>`), so the page has no wrapper elements.
+- Imports are grouped: Libraries, Config, Services, Components, Content, Types.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+`src/tests` checks these rules.
 
-```bash
-ng generate --help
-```
+## Inspect mode
 
-## Building
+`angular.json` copies `src/app` to `/source` as it is, and the panel downloads a
+file when someone opens it. `public/_headers` serves them as plain text.
 
-To build the project run:
+## Domains
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+`security.allowedHosts` in `angular.json` lists the hosts SSR answers; any other
+host gets a 400. When the site moves to another domain, add it there and change
+the address in `src/app/config/frameworks.ts`.
