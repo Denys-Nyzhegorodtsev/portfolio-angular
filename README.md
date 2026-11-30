@@ -24,7 +24,7 @@ npm test           # add -- --watch=false to run once
 | `src/app/services/` | Inspect state, theme, SEO, syntax highlighting, the converter story |
 | `src/app/lib/` | Small functions: count-up, typing effect, tilt, icons |
 | `src/app/inspect/registry.ts` | Which source files each `data-inspect` block shows |
-| `src/app/config/frameworks.ts` | Next / Nuxt / Angular switcher: labels, colours and addresses |
+| `src/app/config/frameworks.ts` | Next / Nuxt / Angular switcher: labels and addresses |
 | `src/styles/` | Fonts, tokens (dark by default, `html.light` for light), base styles |
 | `src/tests/` | Atomic layers, code style, Inspect registry, both pages |
 | `src/server.ts` | Netlify edge handler for SSR |

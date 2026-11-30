@@ -11,26 +11,14 @@ export type FrameworkId = 'nuxt' | 'next' | 'angular';
 export interface Framework {
   id: FrameworkId;
   label: string;
-  /** Brand colour, shown as a dot in the switcher */
-  color: string;
   /** Public address of that build, without a trailing slash */
   url: string | null;
 }
 
 export const FRAMEWORKS: Framework[] = [
-  {
-    id: 'nuxt',
-    label: 'Nuxt',
-    color: '#00dc82',
-    url: 'https://denys-nyzhehorodtsev-nuxt.netlify.app',
-  },
-  { id: 'next', label: 'Next', color: '#61dafb', url: 'https://denys-nyzhehorodtsev.netlify.app' },
-  {
-    id: 'angular',
-    label: 'Angular',
-    color: '#dd0031',
-    url: 'https://denys-nyzhehorodtsev-angular.netlify.app',
-  },
+  { id: 'nuxt', label: 'Nuxt', url: 'https://denys-nyzhehorodtsev-nuxt.netlify.app' },
+  { id: 'next', label: 'Next', url: 'https://denys-nyzhehorodtsev.netlify.app' },
+  { id: 'angular', label: 'Angular', url: 'https://denys-nyzhehorodtsev-angular.netlify.app' },
 ];
 
 /** The framework of this build. */
