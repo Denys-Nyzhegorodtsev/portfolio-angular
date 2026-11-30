@@ -1,0 +1,9 @@
+:host {
+  font: 500 0.78rem var(--font-mono);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+:host(.faint) {
+  color: var(--faint);
+}

@@ -1,0 +1,18 @@
+:host {
+  font: 500 0.78rem var(--font-mono);
+  padding: 0.3rem 0.6rem;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+
+  &:hover {
+    color: var(--fg);
+    border-color: var(--accent-2);
+    transform: translateY(-2px);
+  }
+}
