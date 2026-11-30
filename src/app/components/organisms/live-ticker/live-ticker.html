@@ -1,0 +1,22 @@
+<div class="head">
+  <span class="ws">
+    <app-color-dot color="var(--up)" pulse="var(--up)" />
+    {{ connected() }}
+  </span>
+  <span>{{ rate() }} msg/s</span>
+</div>
+<table class="table">
+  <thead>
+    <tr>
+      @for (title of head(); track title) {
+        <th>{{ title }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (row of rows(); track row.pair + row.flashKey) {
+      <tr appTickerRow [row]="row"></tr>
+    }
+  </tbody>
+</table>
+<div class="note">{{ note() }}</div>
