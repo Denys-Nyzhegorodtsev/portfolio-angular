@@ -1,0 +1,22 @@
+@for (item of items(); track item.id) {
+  @if (item.href) {
+    <a
+      appFrameworkOption
+      [href]="item.href"
+      [label]="item.label"
+      [color]="item.color"
+      [soonLabel]="soonLabel()"
+      [attr.title]="item.hint"
+    ></a>
+  } @else {
+    <span
+      appFrameworkOption
+      [label]="item.label"
+      [color]="item.color"
+      [active]="item.active"
+      [soon]="!item.active"
+      [soonLabel]="soonLabel()"
+      [attr.title]="item.hint"
+    ></span>
+  }
+}
