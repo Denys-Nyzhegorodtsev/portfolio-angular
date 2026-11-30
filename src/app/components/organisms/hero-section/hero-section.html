@@ -1,0 +1,50 @@
+@let c = content();
+
+<!-- canvas of ticks that bends around the cursor -->
+<canvas appVectorField [radius]="160"></canvas>
+
+<div class="wrap">
+  <div class="intro">
+    <div>
+      <app-status-pill [text]="c.status" />
+
+      <!-- named explicitly: the avatar button inside would otherwise join the name -->
+      <h1 class="title" [attr.aria-label]="c.first + ' ' + c.last">
+        <span class="line first">
+          <span>{{ c.first }}</span>
+          <app-hero-avatar class="avatar" [label]="c.photoShow" (show)="photo.open()" />
+        </span>
+        <span class="line">
+          <span class="grad">{{ c.last }}</span>
+        </span>
+      </h1>
+
+      <p appTypedRole [words]="c.roles"></p>
+    </div>
+
+    <figure appHeroPortrait [alt]="c.photoAlt"></figure>
+  </div>
+
+  <p appRichText class="lead" [text]="c.lead"></p>
+
+  <div class="cta">
+    <a
+      appMagneticButton
+      variant="primary"
+      [routerLink]="[]"
+      fragment="work"
+      queryParamsHandling="preserve"
+      >{{ c.ctaWork }}</a
+    >
+    <a appMagneticButton href="https://svgforce.dev" target="_blank" rel="noopener"
+      >svgforce.dev ↗</a
+    >
+    <app-cv-menu [label]="c.ctaCv" [files]="cvFiles" />
+    <app-source-button block="hero" [label]="c.ctaSource" />
+  </div>
+
+  <app-hero-stats [stats]="c.stats" />
+</div>
+
+<!-- outside the heading, so the photo's caption is not part of it -->
+<app-photo-dialog #photo [alt]="c.photoAlt" [closeLabel]="c.photoClose" />

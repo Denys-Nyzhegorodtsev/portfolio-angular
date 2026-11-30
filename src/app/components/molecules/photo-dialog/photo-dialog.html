@@ -1,0 +1,14 @@
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -- Esc closes it -->
+<dialog
+  #dialog
+  class="photo"
+  [attr.aria-label]="alt()"
+  (click)="closeOnBackdrop($event)"
+  (close)="closing.set(false)"
+>
+  <figure [class.closing]="closing()">
+    <app-photo-picture class="pic" [alt]="alt()" sizes="86vw" [lazy]="true" />
+    <figcaption>{{ alt() }}</figcaption>
+  </figure>
+  <button appCloseButton class="close" [label]="closeLabel()" (click)="close()"></button>
+</dialog>

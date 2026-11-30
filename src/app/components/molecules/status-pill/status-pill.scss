@@ -1,0 +1,11 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+  font: 500 0.8rem var(--font-mono);
+  color: var(--muted);
+}

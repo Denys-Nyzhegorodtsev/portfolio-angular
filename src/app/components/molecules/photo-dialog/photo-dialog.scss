@@ -1,0 +1,78 @@
+:host {
+  display: contents;
+}
+
+.photo {
+  width: min(86vw, 420px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+
+  &::backdrop {
+    background: color-mix(in oklab, var(--bg) 72%, transparent);
+    backdrop-filter: blur(10px);
+    animation: fade 0.25s ease-out;
+  }
+
+  figure {
+    margin: 0;
+    padding: 2px;
+    border-radius: calc(var(--r) * 2);
+    background: linear-gradient(135deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6);
+    animation: zoom-in 0.35s var(--ease-out);
+
+    &.closing {
+      animation: zoom-out 0.2s ease-in forwards;
+    }
+  }
+
+  .pic {
+    aspect-ratio: 4 / 5;
+    border-radius: calc(var(--r) * 2 - 2px);
+  }
+
+  figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2.2rem;
+    text-align: center;
+    font: 500 0.78rem var(--font-mono);
+    color: var(--muted);
+  }
+}
+
+.close {
+  position: absolute;
+  top: -0.9rem;
+  right: -0.9rem;
+}
+
+@keyframes zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(-10%);
+  }
+}
+@keyframes zoom-out {
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo figure,
+  .photo::backdrop {
+    animation: none;
+  }
+}

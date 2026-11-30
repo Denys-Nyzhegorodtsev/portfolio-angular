@@ -1,0 +1,126 @@
+:host {
+  position: relative;
+  overflow: hidden;
+  // just enough air under the header: 28 px on phones, 64 px on wide screens
+  padding-block: clamp(1.75rem, 6vw - 1rem, 4rem) clamp(3rem, 7vw, 5rem);
+  isolation: isolate;
+
+  // fade the field into the page below
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 40%;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+// name on the left, portrait on the right; the portrait moves on top on narrow screens
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+
+  // on narrow screens the big portrait gives way to the avatar next to the first name
+  @media (max-width: 1080px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.title {
+  font-size: var(--step-4);
+  line-height: 0.95;
+  font-weight: 800;
+  margin-top: 1.6rem;
+  letter-spacing: -0.045em;
+}
+
+// each line slides up from behind a mask
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+
+  // only the name itself: the avatar next to it has its own display and animation
+  > span:first-child {
+    display: inline-block;
+    animation: rise 1s var(--ease-out) both;
+  }
+
+  &:nth-child(2) > span:first-child {
+    animation-delay: 0.12s;
+  }
+}
+
+// on tablets the avatar sits to the right of the whole name, centred on its two lines
+@media (min-width: 481px) and (max-width: 1080px) {
+  .title {
+    position: relative;
+    width: fit-content;
+  }
+
+  .first .avatar {
+    position: absolute;
+    inset-block: 0;
+    left: calc(100% + 0.25em);
+    display: flex;
+    align-items: center;
+  }
+}
+
+// on phones the surname leaves no room there: the right edge of the first name's line
+@media (max-width: 480px) {
+  .first {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.grad {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 50%, var(--accent-3) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    rise 1s 0.12s var(--ease-out) both,
+    shimmer 8s 1.2s ease-in-out infinite alternate !important;
+}
+
+.lead {
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: var(--step-1);
+  line-height: 1.55;
+  margin: 1rem 0 0;
+
+  b {
+    color: var(--fg);
+    font-weight: 600;
+  }
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2.2rem;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: 100% 0;
+  }
+}
