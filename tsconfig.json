@@ -12,6 +12,9 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
+    "paths": {
+      "@/*": ["./src/app/*"]
+    },
     "module": "preserve"
   },
   "angularCompilerOptions": {
