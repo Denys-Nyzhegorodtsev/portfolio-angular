@@ -74,6 +74,13 @@ describe.each<[string, Locale, string]>([
     );
   });
 
+  it('links the other builds without the section', async () => {
+    const page = await open(`${url}?ref=cv#contact`);
+    const links = [...page.querySelectorAll<HTMLAnchorElement>('app-framework-switcher a')];
+    expect(links.length).toBe(4);
+    for (const { href } of links) expect(new URL(href).href).toBe(new URL(href).origin + url);
+  });
+
   it('marks Angular as this build and links the other two', async () => {
     const page = await open(url);
     const switcher = page.querySelector('header app-framework-switcher')!;

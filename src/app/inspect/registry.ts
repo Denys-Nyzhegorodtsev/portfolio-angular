@@ -42,7 +42,7 @@ export const blocks: Record<string, InspectBlock | undefined> = {
     'src/app/components/atoms/framework-logo/framework-logo.scss',
     'src/app/components/atoms/soon-badge/soon-badge.ts',
     'src/app/components/atoms/soon-badge/soon-badge.scss',
-    'src/app/lib/current-url.ts',
+    'src/app/lib/current-path.ts',
     'src/app/config/frameworks.ts',
   ] },
   hero: { name: 'HeroSection', files: [

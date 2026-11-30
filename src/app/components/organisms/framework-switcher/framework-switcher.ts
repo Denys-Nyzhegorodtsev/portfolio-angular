@@ -1,6 +1,6 @@
 // Libraries
 import { Component, computed, input } from '@angular/core';
-import { currentUrl } from '@/lib/current-url';
+import { currentPath } from '@/lib/current-path';
 
 // Config
 import { CURRENT, FRAMEWORKS } from '@/config/frameworks';
@@ -23,13 +23,13 @@ export class FrameworkSwitcher {
   readonly soonLabel = input.required<string>();
   readonly hereLabel = input.required<string>();
 
-  private readonly url = currentUrl();
+  private readonly path = currentPath();
 
-  // links to another build keep the language and the section
+  // links to another build keep the language, but not the section
   protected readonly items = computed(() =>
     FRAMEWORKS.map((f): FrameworkItem => {
       const active = f.id === CURRENT.id;
-      const href = !active && f.url ? f.url + this.url() : null;
+      const href = !active && f.url ? f.url + this.path() : null;
       const hint = active
         ? `${this.hereLabel()}: ${f.label}`
         : href
