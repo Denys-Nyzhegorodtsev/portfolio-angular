@@ -4,7 +4,7 @@ import { Meta, Title } from '@angular/platform-browser';
 
 // Config
 import { LOCALES, otherLocale } from '@/config/i18n';
-import { SITE_NAME, SITE_URL } from '@/config/site';
+import { CANONICAL_URL, SITE_NAME, SITE_URL } from '@/config/site';
 
 // Content
 import { getContent } from '@/content';
@@ -12,7 +12,8 @@ import { getContent } from '@/content';
 // Types
 import type { Locale } from '@/config/i18n';
 
-const absolute = (path: string) => (path === '/' ? SITE_URL : SITE_URL + path);
+/** Address of a page on the main build: canonical, hreflang and og:url use it. */
+const absolute = (path: string) => (path === '/' ? CANONICAL_URL : CANONICAL_URL + path);
 
 /**
  * Title, canonical, hreflang and link previews of one language, and <html lang>.

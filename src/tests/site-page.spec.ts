@@ -6,6 +6,7 @@ import { routes } from '@/app.routes';
 
 // Config
 import { CURRENT, FRAMEWORKS } from '@/config/frameworks';
+import { CANONICAL_URL } from '@/config/site';
 
 // Content
 import { getContent } from '@/content';
@@ -69,8 +70,9 @@ describe.each<[string, Locale, string]>([
     expect(document.documentElement.lang).toBe(language);
     expect(document.title).toBe(content.seo.title);
     expect(meta('og:image')).toBe(`${CURRENT.url}/og/og-${locale}.jpg`);
+    // the canonical link names the main build, the Next one
     expect(document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe(
-      new URL(CURRENT.url + path).href,
+      new URL(CANONICAL_URL + path).href,
     );
   });
 

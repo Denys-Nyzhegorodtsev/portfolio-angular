@@ -18,7 +18,7 @@ import type { SvgForceContent } from './svg-force-section.types';
     <div class="wrap feature">
       <div class="reveal" data-inspect="svgforce">
         <app-section-eyebrow [text]="content().eyebrow" />
-        <h3>{{ content().title }}</h3>
+        <h2>{{ content().title }}</h2>
         <p>{{ content().text }}</p>
         <ul class="checks">
           @for (check of content().checks; track check) {
