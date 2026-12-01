@@ -29,7 +29,7 @@ const en: Content = {
     pressI: 'Press I to read the source of any block',
   },
   hero: {
-    status: 'Open to senior frontend & fullstack roles · Ukraine · remote',
+    status: 'Open to mid / senior frontend & fullstack roles · Ukraine · remote',
     first: 'Denys',
     last: 'Nyzhehorodtsev',
     roles: [
