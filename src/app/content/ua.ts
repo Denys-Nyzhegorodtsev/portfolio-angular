@@ -30,7 +30,7 @@ const ua: Content = {
     pressI: 'Натисніть I, щоб побачити код будь-якого блоку',
   },
   hero: {
-    status: 'Відкритий до ролей senior frontend і fullstack · Україна · віддалено',
+    status: 'Відкритий до ролей mid / senior frontend і fullstack · Україна · віддалено',
     first: 'Денис',
     last: 'Нижегородцев',
     roles: [
